@@ -1,9 +1,9 @@
 ---
 name: UniFi MCP
-version: 0.1.1
+version: 0.2.0
 slug: unifi_mcp
 description: |
-  UniFi MCP servers (Network, Protect, Access and more) with the Cloud Relay, so cloud agents such as Claude can reach your UniFi consoles.
+  UniFi MCP servers (Network, Protect, Access and more) on your Home Assistant network, for MCP clients such as Claude to reach through a tunnel or proxy.
 arch:
   - aarch64
   - amd64
@@ -18,7 +18,6 @@ options:
   sitemanager: false
   drive: false
   innerspace: false
-  relay_location_name: Home
   env_vars: []
 schema:
   unifi_host: str
@@ -35,8 +34,6 @@ schema:
   drive_username: str?
   drive_password: password?
   innerspace: bool
-  relay_url: url
-  relay_token: password
-  relay_location_name: str
+  http_auth_token: password?
   env_vars:
     - str

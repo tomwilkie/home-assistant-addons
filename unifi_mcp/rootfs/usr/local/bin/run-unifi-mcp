@@ -11,14 +11,24 @@ if ! bashio::config.true "${server}"; then
   exec sleep infinity
 fi
 
-# HTTP only, on loopback: the relay is the only client.
+# HTTP only. The add-on publishes no ports, so only the Home Assistant network
+# (other apps, such as cloudflared) can reach the servers.
 export UNIFI_MCP_HTTP_ENABLED=true
 export UNIFI_MCP_HTTP_FORCE=true
 export UNIFI_MCP_STDIO_ENABLED=false
 export UNIFI_MCP_HTTP_TRANSPORT=streamable-http
-export UNIFI_MCP_HOST=127.0.0.1
+export UNIFI_MCP_HOST=0.0.0.0
 export UNIFI_MCP_PORT="${port}"
-export UNIFI_MCP_ALLOWED_HOSTS="localhost,localhost:${port},127.0.0.1,127.0.0.1:${port}"
+
+# Other apps reach this one by its hostname. Hosts set with env_vars are kept.
+host="$(hostname)"
+UNIFI_MCP_ALLOWED_HOSTS="localhost,127.0.0.1,${host},${host}.local.hass.io${UNIFI_MCP_ALLOWED_HOSTS:+,${UNIFI_MCP_ALLOWED_HOSTS}}"
+export UNIFI_MCP_ALLOWED_HOSTS
+
+if bashio::config.has_value 'http_auth_token'; then
+  UNIFI_MCP_HTTP_AUTH_TOKEN="$(bashio::config 'http_auth_token')"
+  export UNIFI_MCP_HTTP_AUTH_TOKEN
+fi
 
 case "${server}" in
   sitemanager)

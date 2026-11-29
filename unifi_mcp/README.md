@@ -1,8 +1,8 @@
 # Home Assistant Add-on: UniFi MCP
 
-The [UniFi MCP](https://github.com/sirkirby/unifi-mcp) servers and Cloud Relay
-bundled as a Home Assistant add-on, so cloud agents such as Claude can reach
-your UniFi consoles without exposing any ports.
+The [UniFi MCP](https://github.com/sirkirby/unifi-mcp) servers bundled as a
+Home Assistant add-on. They listen on the Home Assistant network only, so you
+can reach them remotely through a tunnel such as Cloudflared.
 
 See the [Documentation](DOCS.md) for setup.
 
