@@ -1,21 +1,15 @@
 # UniFi MCP
 
-Runs the [UniFi MCP](https://github.com/sirkirby/unifi-mcp) servers and the
-Cloud Relay in one container, supervised by s6-overlay. The servers listen on
-loopback only; the relay opens an outbound WebSocket to your Cloudflare Worker,
-so no ports are exposed on your network.
+Runs the [UniFi MCP](https://github.com/sirkirby/unifi-mcp) servers in one
+container, supervised by s6-overlay. The add-on publishes no ports: the servers
+are only reachable from the Home Assistant network, by other apps such as
+Cloudflared. For remote access, put them behind a tunnel or an authenticating
+proxy, for example a Cloudflare MCP server portal.
 
 ## Before you start
 
-1. Deploy the relay Worker to your Cloudflare account and create a relay token:
-
-   ```bash
-   npm install -g unifi-mcp-worker
-   unifi-mcp-worker install
-   ```
-
-2. Create a local admin account on your UniFi console for the add-on. Ubiquiti
-   SSO accounts and accounts with MFA do not work.
+Create a local admin account on your UniFi console for the add-on. Ubiquiti
+SSO accounts and accounts with MFA do not work.
 
 ## Options
 
@@ -29,14 +23,24 @@ so no ports are exposed on your network.
 | `sitemanager` | Enable the Site Manager server; needs `sitemanager_api_key`. That key reads every console on your UI account |
 | `drive` | Enable the Drive server; needs `drive_host`, `drive_username` and `drive_password` for the NAS |
 | `innerspace` | Enable the InnerSpace server (floor plans) |
-| `relay_url` | Your Worker URL |
-| `relay_token` | Relay token from `unifi-mcp-worker` |
-| `relay_location_name` | Name this location shows as in the Worker |
+| `http_auth_token` | Optional. When set, every request must send `Authorization: Bearer <token>`. At least 32 characters, for example from `openssl rand -hex 32` |
 | `env_vars` | Extra `KEY=VALUE` settings passed to every process, for example `UNIFI_NETWORK_SITE=default` |
 
-Only enabled servers are registered with the relay.
+## Endpoints
 
-## Connecting Claude
+Each enabled server listens on its own port, at
+`http://<hostname>:<port>/mcp`. `<hostname>` is the add-on's hostname shown on
+its Info page, for example `39e0dbb4-unifi-mcp`.
 
-Add the Worker's MCP endpoint as a remote MCP server in Claude, using the
-client token from `unifi-mcp-worker`.
+| Server | Port |
+|--------|------|
+| Network | 3000 |
+| Protect | 3001 |
+| Access | 3002 |
+| Site Manager | 3003 |
+| Drive | 3004 |
+| InnerSpace | 3005 |
+
+The servers reject requests for any other `Host` header. To reach them under
+another name, add it with `env_vars`, for example
+`UNIFI_MCP_ALLOWED_HOSTS=unifi.internal`.

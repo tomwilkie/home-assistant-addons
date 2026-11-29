@@ -1,5 +1,11 @@
 # Changelog
 
+## unifi_mcp 0.2.0 - 2026-11-29
+
+- Remove the Cloud Relay and its `relay_*` options. The servers now listen on
+  the Home Assistant network, for a tunnel such as Cloudflared to reach
+- Add an optional `http_auth_token` option
+
 ## unifi_mcp 0.1.1 - 2026-11-28
 
 - Update python from 3.13.18 to 3.15.2

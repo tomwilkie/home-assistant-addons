@@ -37,6 +37,6 @@ binary on GitHub.
 
 ### [UniFi MCP](./unifi_mcp)
 
-[UniFi MCP](https://github.com/sirkirby/unifi-mcp) servers plus the Cloud
-Relay in one container, so Claude can reach UniFi Network, Protect, Access and
-more. Home Assistant builds this add-on locally from its Dockerfile.
+[UniFi MCP](https://github.com/sirkirby/unifi-mcp) servers in one container,
+listening on the Home Assistant network only, so Claude can reach UniFi
+Network, Protect, Access and more through a tunnel. Home Assistant builds this add-on locally from its Dockerfile.
