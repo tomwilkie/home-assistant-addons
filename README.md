@@ -40,3 +40,12 @@ binary on GitHub.
 [UniFi MCP](https://github.com/sirkirby/unifi-mcp) servers in one container,
 listening on the Home Assistant network only, so Claude can reach UniFi
 Network, Protect, Access and more through a tunnel. Home Assistant builds this add-on locally from its Dockerfile.
+
+### [Zigbee2MQTT MCP](./zigbee2mqtt_mcp)
+
+[Zigbee2MQTT MCP](https://github.com/alexpfau/zigbee2mqtt-mcp) server,
+listening on the Home Assistant network only, so Claude can administer your
+Zigbee mesh through a tunnel: health reports, firmware updates, pairing and
+binding. Home Assistant builds this add-on locally from a
+[fork](https://github.com/tomwilkie/zigbee2mqtt-mcp/tree/http-transport) that
+adds an HTTP transport.

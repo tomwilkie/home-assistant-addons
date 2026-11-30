@@ -9,6 +9,13 @@
       "extractVersionTemplate": "^v?(?<version>.*)$"
     },
     {
+      "description": "Commits pinned in Dockerfiles, kept at the head of a branch",
+      "customType": "regex",
+      "managerFilePatterns": ["/(^|/)Dockerfile$/"],
+      "matchStrings": ["# renovate: datasource=git-refs depName=(?<depName>\\S+) branch=(?<currentValue>\\S+)\\nARG \\S+=(?<currentDigest>[a-f0-9]{40})"],
+      "datasourceTemplate": "git-refs"
+    },
+    {
       "description": "Values in workflows marked with a renovate comment, such as a checkout ref",
       "customType": "regex",
       "managerFilePatterns": ["/(^|/)\\.github/workflows/[^/]+\\.ya?ml$/"],
