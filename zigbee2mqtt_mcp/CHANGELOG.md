@@ -1,5 +1,9 @@
 # Changelog
 
+## zigbee2mqtt_mcp 0.1.1 - 2026-12-01
+
+- Update node from 24.22.3 to 24.23.0
+
 ## zigbee2mqtt_mcp 0.1.0 - 2026-11-30
 
 - First release: zigbee2mqtt-mcp 0.7.0 from the `http-transport` branch of
