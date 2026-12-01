@@ -7,7 +7,7 @@
 # It keeps the Home Assistant base image for bashio and s6-overlay, and takes
 # Node.js from the official image. Keep the Alpine release in the Node.js tag
 # the same as the base image's.
-FROM node:24.22.3-alpine3.24 AS build
+FROM node:24.23.0-alpine3.24 AS build
 
 # renovate: datasource=git-refs depName=https://github.com/tomwilkie/zigbee2mqtt-mcp branch=http-transport
 ARG ZIGBEE2MQTT_MCP_COMMIT=869e8f0f468be68f41c210f2586a06375aad0a3c
