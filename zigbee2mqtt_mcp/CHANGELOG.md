@@ -1,5 +1,9 @@
 # Changelog
 
+## zigbee2mqtt_mcp 0.1.2 - 2026-12-01
+
+- Update node from 26.13.1 to 26.14.0
+
 ## zigbee2mqtt_mcp 0.1.1 - 2026-11-30
 
 - Update node from 24.22.3 to 26.13.1

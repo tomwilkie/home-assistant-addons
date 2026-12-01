@@ -1,6 +1,6 @@
 ---
 name: Zigbee2MQTT MCP
-version: 0.1.1
+version: 0.1.2
 slug: zigbee2mqtt_mcp
 description: |
   Zigbee2MQTT MCP server on your Home Assistant network, for MCP clients such as Claude to administer your Zigbee mesh through a tunnel or proxy.
