@@ -1,5 +1,9 @@
 # Changelog
 
+## unifi_mcp 0.2.1 - 2026-12-01
+
+- Update ghcr.io/astral-sh/uv from 0.13.10 to 0.13.11
+
 ## unifi_mcp 0.2.0 - 2026-11-29
 
 - Remove the Cloud Relay and its `relay_*` options. The servers now listen on

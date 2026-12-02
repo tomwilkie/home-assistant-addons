@@ -1,4 +1,4 @@
-FROM ghcr.io/astral-sh/uv:0.13.10 AS uv
+FROM ghcr.io/astral-sh/uv:0.13.11 AS uv
 FROM ghcr.io/home-assistant/base:3.24-2026.11.1
 
 # renovate: datasource=python-version depName=python
