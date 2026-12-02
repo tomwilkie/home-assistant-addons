@@ -10,7 +10,7 @@
 FROM node:26.14.0-alpine3.24 AS build
 
 # renovate: datasource=git-refs depName=https://github.com/tomwilkie/zigbee2mqtt-mcp branch=http-transport
-ARG ZIGBEE2MQTT_MCP_COMMIT=869e8f0f468be68f41c210f2586a06375aad0a3c
+ARG ZIGBEE2MQTT_MCP_COMMIT=c2d29ca569c5f6eda23fce8ac3f88735a848fda0
 
 SHELL ["/bin/ash", "-o", "pipefail", "-c"]
 WORKDIR /opt/zigbee2mqtt-mcp
