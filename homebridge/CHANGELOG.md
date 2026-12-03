@@ -1,5 +1,12 @@
 # Changelog
 
+## homebridge 2026-12-03 - 2026-12-03
+
+- Update homebridge/homebridge to 2026-12-03
+  - Homebridge APT package 2.0.28 (was 2.0.27), Node.js 26.14.0 (was 26.13.1)
+  - Homebridge UI 5.30.2, Homebridge 2.5.1
+  - Remove vim and logrotate from the image
+
 ## homebridge 2026-11-30 - 2026-11-30
 
 - Update homebridge/homebridge to 2026-11-30
