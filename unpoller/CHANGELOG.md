@@ -1,5 +1,14 @@
 # Changelog
 
+## unpoller 5.12.0 - 2026-12-03
+
+- Update ghcr.io/unpoller/unpoller to v5.12.0
+  - Support _FILE suffix on env vars for Docker Secrets
+  - Add skip_integration option for Integration/v1 opt-out (inputunifi)
+  - Read Protect devices with the login session when no API key is set (inputunifi)
+  - Honor the scheme in the OTel HTTP url (otelunifi)
+  - Update unifi module to v6.6.5
+
 ## unpoller 5.10.2 - 2026-11-26
 
 - Update ghcr.io/unpoller/unpoller to v5.10.2
