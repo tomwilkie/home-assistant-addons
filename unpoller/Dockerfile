@@ -1,4 +1,4 @@
-FROM ghcr.io/unpoller/unpoller:v5.10.2 AS unpoller-base
+FROM ghcr.io/unpoller/unpoller:v5.12.0 AS unpoller-base
 FROM ghcr.io/home-assistant/base:3.24-2026.11.1 AS final
 
 LABEL \
