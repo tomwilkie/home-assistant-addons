@@ -1,6 +1,6 @@
 name: Homebridge
 # renovate: datasource=docker depName=homebridge/homebridge
-version: "2026-11-30"
+version: "2026-12-03"
 slug: homebridge
 image: homebridge/homebridge
 description: Homebridge - HomeKit support for the impatient
