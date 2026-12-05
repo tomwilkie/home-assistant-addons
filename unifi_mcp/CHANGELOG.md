@@ -1,5 +1,9 @@
 # Changelog
 
+## unifi_mcp 0.2.3 - 2026-12-04
+
+- Update ghcr.io/astral-sh/uv from 0.13.12 to 0.13.13
+
 ## unifi_mcp 0.2.2 - 2026-12-02
 
 - Update ghcr.io/astral-sh/uv from 0.13.11 to 0.13.12
