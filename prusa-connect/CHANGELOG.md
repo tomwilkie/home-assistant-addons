@@ -1,5 +1,10 @@
 # Changelog
 
+## prusa-connect 0.1.0-beta.1_1 - 2026-12-07
+
+- Re-release 0.1.0-beta.1-r1 under a version that Home Assistant offers as an
+  update. It read the `-r1` suffix as no newer than 0.1.0-beta.1
+
 ## prusa-connect 0.1.0-beta.1-r1 - 2026-12-07
 
 - Pull a prebuilt image from GitHub Container Registry instead of building

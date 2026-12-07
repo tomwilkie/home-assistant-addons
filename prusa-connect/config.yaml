@@ -1,6 +1,6 @@
 name: Prusa Connect
 # renovate: datasource=github-releases depName=prusa3d/prusa-connect
-version: "0.1.0-beta.1-r1"
+version: "0.1.0-beta.1_1"
 slug: prusa-connect
 image: ghcr.io/tomwilkie/home-assistant-addons/prusa-connect-{arch}
 description: Prusa Connect - a local server for your 3D printers

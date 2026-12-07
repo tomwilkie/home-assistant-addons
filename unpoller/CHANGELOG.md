@@ -1,5 +1,10 @@
 # Changelog
 
+## unpoller 5.12.0_1 - 2026-12-07
+
+- Re-release 5.12.0-r1 under a version that Home Assistant offers as an
+  update. It read the `-r1` suffix as a pre-release, older than 5.12.0
+
 ## unpoller 5.12.0-r1 - 2026-12-07
 
 - Pull a prebuilt image from GitHub Container Registry instead of building

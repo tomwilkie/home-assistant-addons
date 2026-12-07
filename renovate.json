@@ -3,10 +3,10 @@
   "extends": ["config:recommended", "customManagers:dockerfileVersions"],
   "customManagers": [
     {
-      "description": "Add-on versions that follow upstream. An optional -r<N> suffix marks an add-on-only release and is not part of the upstream version",
+      "description": "Add-on versions that follow upstream. An optional _<N> suffix marks an add-on-only release and is not part of the upstream version. Home Assistant can't order such a version, so it offers an update whenever the version differs",
       "customType": "regex",
       "managerFilePatterns": ["/(^|/)config\\.yaml$/"],
-      "matchStrings": ["# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\nversion: \"?(?<currentValue>[^\"\\s]+?)(?:-r\\d+)?\"?\\n"],
+      "matchStrings": ["# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\nversion: \"?(?<currentValue>[^\"\\s]+?)(?:_\\d+)?\"?\\n"],
       "extractVersionTemplate": "^v?(?<version>.*)$"
     },
     {
