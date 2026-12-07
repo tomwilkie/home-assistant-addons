@@ -12,7 +12,8 @@ SHELL ["/bin/ash", "-o", "pipefail", "-c"]
 WORKDIR /tmp
 RUN set -eu; \
     [ -n "${BUILD_VERSION}" ] || { echo "BUILD_VERSION is required" >&2; exit 1; }; \
-    base="https://github.com/prusa3d/prusa-connect/releases/download/v${BUILD_VERSION}"; \
+    # An -r<N> suffix marks an add-on-only release of the same upstream version.
+    base="https://github.com/prusa3d/prusa-connect/releases/download/v${BUILD_VERSION%-r[0-9]*}"; \
     file="prusa_connect_${BUILD_ARCH}"; \
     curl -fsSL -o "${file}" "${base}/${file}"; \
     curl -fsSL -o SHA256SUMS "${base}/SHA256SUMS"; \

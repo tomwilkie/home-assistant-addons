@@ -1,5 +1,10 @@
 # Changelog
 
+## unifi_mcp 0.2.5 - 2026-12-07
+
+- Pull a prebuilt image from GitHub Container Registry instead of building
+  locally. The servers themselves are unchanged
+
 ## unifi_mcp 0.2.4 - 2026-12-07
 
 - Install all the servers into one shared virtual environment, from a single

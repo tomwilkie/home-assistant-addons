@@ -2,7 +2,7 @@
 # Checks that each add-on's files agree with its config.yaml:
 #   - the top CHANGELOG.md entry is for the current version
 #   - a Dockerfile that pulls the upstream image Renovate tracks uses the
-#     same tag as config.yaml's version
+#     same tag as config.yaml's version, ignoring any -r<N> suffix
 # Pass --skip-changelog to skip the first check.
 set -euo pipefail
 
@@ -33,7 +33,8 @@ for config in */config.yaml; do
   image=$(sed -n 's/^# renovate: datasource=docker depName=\(.*\)$/\1/p' "${config}")
   if [[ -f "${dockerfile}" && -n "${image}" ]]; then
     tag=$(sed -n "s|^FROM ${image}:\([^ @]*\).*|\1|p" "${dockerfile}")
-    if [[ -n "${tag}" && "${tag#v}" != "${version}" ]]; then
+    # An -r<N> suffix marks an add-on-only release of the same upstream version.
+    if [[ -n "${tag}" && "${tag#v}" != "${version%-r[0-9]*}" ]]; then
       fail "${dockerfile}" "FROM ${image}:${tag} does not match config.yaml version ${version}"
     fi
   fi
