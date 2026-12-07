@@ -1,5 +1,10 @@
 # Changelog
 
+## unifi_mcp 0.2.4 - 2026-12-07
+
+- Install all the servers into one shared virtual environment, from a single
+  lock file, and leave uv out of the image. No dependency versions change
+
 ## unifi_mcp 0.2.3 - 2026-12-04
 
 - Update ghcr.io/astral-sh/uv from 0.13.12 to 0.13.13
