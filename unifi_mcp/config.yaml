@@ -1,6 +1,6 @@
 ---
 name: UniFi MCP
-version: 0.2.3
+version: 0.2.4
 slug: unifi_mcp
 description: |
   UniFi MCP servers (Network, Protect, Access and more) on your Home Assistant network, for MCP clients such as Claude to reach through a tunnel or proxy.
