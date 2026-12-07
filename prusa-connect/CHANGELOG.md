@@ -1,5 +1,10 @@
 # Changelog
 
+## prusa-connect 0.1.0-beta.1-r1 - 2026-12-07
+
+- Pull a prebuilt image from GitHub Container Registry instead of building
+  locally. Prusa Connect itself is unchanged
+
 ## prusa-connect 0.1.0-beta.1 - 2026-11-17
 
 Initial release.

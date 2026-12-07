@@ -1,5 +1,10 @@
 # Changelog
 
+## unpoller 5.12.0-r1 - 2026-12-07
+
+- Pull a prebuilt image from GitHub Container Registry instead of building
+  locally. unpoller itself is unchanged
+
 ## unpoller 5.12.0 - 2026-12-03
 
 - Update ghcr.io/unpoller/unpoller to v5.12.0

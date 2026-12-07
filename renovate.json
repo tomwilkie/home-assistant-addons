@@ -3,9 +3,10 @@
   "extends": ["config:recommended", "customManagers:dockerfileVersions"],
   "customManagers": [
     {
+      "description": "Add-on versions that follow upstream. An optional -r<N> suffix marks an add-on-only release and is not part of the upstream version",
       "customType": "regex",
       "managerFilePatterns": ["/(^|/)config\\.yaml$/"],
-      "matchStrings": ["# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\nversion: \"?(?<currentValue>[^\"\\s]+)\"?"],
+      "matchStrings": ["# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\nversion: \"?(?<currentValue>[^\"\\s]+?)(?:-r\\d+)?\"?\\n"],
       "extractVersionTemplate": "^v?(?<version>.*)$"
     },
     {
