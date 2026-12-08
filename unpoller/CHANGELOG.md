@@ -1,12 +1,31 @@
 # Changelog
 
-## unpoller 5.10.2-1 - 2026-11-28
+## unpoller 5.12.0_2 - 2026-12-08
 
 - Read the config file from the add-on's own config folder
   (`/addon_configs/<id>_unpoller/`) instead of mapping all of Home Assistant's
   config. The default `dynamic_configuration_path` is now `/config/up.conf`.
   - If you use a config file, move `up.conf` from `/config/addons/unpoller/` to
     `/addon_configs/<id>_unpoller/` before updating. See the documentation.
+
+## unpoller 5.12.0_1 - 2026-12-07
+
+- Re-release 5.12.0-r1 under a version that Home Assistant offers as an
+  update. It read the `-r1` suffix as a pre-release, older than 5.12.0
+
+## unpoller 5.12.0-r1 - 2026-12-07
+
+- Pull a prebuilt image from GitHub Container Registry instead of building
+  locally. unpoller itself is unchanged
+
+## unpoller 5.12.0 - 2026-12-03
+
+- Update ghcr.io/unpoller/unpoller to v5.12.0
+  - Support _FILE suffix on env vars for Docker Secrets
+  - Add skip_integration option for Integration/v1 opt-out (inputunifi)
+  - Read Protect devices with the login session when no API key is set (inputunifi)
+  - Honor the scheme in the OTel HTTP url (otelunifi)
+  - Update unifi module to v6.6.5
 
 ## unpoller 5.10.2 - 2026-11-26
 

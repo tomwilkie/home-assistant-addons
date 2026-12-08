@@ -3,7 +3,7 @@
 CONFIG_PATH=$(bashio::config 'dynamic_configuration_path')
 ENV_VARS=$(jq -r '.env_vars // [] | join(" ")' /data/options.json)
 
-# Before 5.10.2-1 the add-on mapped all of Home Assistant's config and the
+# Before 5.12.0_2 the add-on mapped all of Home Assistant's config and the
 # default path was /config/addons/unpoller/up.conf. That folder is no longer
 # mapped, so point the old default at the add-on's own config folder.
 if [ "${CONFIG_PATH}" = "/config/addons/unpoller/up.conf" ]; then

@@ -22,7 +22,7 @@ If there is no file at that path, the add-on runs on environment variables
 
 ### Moving from an earlier version
 
-Versions before 5.10.2-1 read `/config/addons/unpoller/up.conf` from Home
+Versions before 5.12.0_2 read `/config/addons/unpoller/up.conf` from Home
 Assistant's config folder, which the add-on can no longer see. If you use a
 config file:
 

@@ -16,8 +16,8 @@ metrics for Prometheus or InfluxDB. Copied from
 [bluemaex/home-assistant-addons](https://github.com/bluemaex/home-assistant-addons/tree/main/unpoller)
 (MIT) to track newer unpoller releases.
 
-Home Assistant builds this add-on locally from its Dockerfile; there is no
-prebuilt image.
+Home Assistant pulls a prebuilt image, which CI builds from the Dockerfile and
+publishes to GitHub Container Registry.
 
 ### [Homebridge](./homebridge)
 
@@ -32,11 +32,11 @@ Based on
 [Prusa Connect](https://github.com/prusa3d/prusa-connect) is Prusa's
 self-hosted server for 3D printers: the printers connect to it on your own
 network, and you use them from its web app and API. Prusa publishes no
-container image, so Home Assistant builds this add-on locally from the release
-binary on GitHub.
+container image, so CI builds one from the release binary on GitHub and
+publishes it to GitHub Container Registry for Home Assistant to pull.
 
 ### [UniFi MCP](./unifi_mcp)
 
-[UniFi MCP](https://github.com/sirkirby/unifi-mcp) servers plus the Cloud
-Relay in one container, so Claude can reach UniFi Network, Protect, Access and
-more. Home Assistant builds this add-on locally from its Dockerfile.
+[UniFi MCP](https://github.com/sirkirby/unifi-mcp) servers in one container,
+listening on the Home Assistant network only, so Claude can reach UniFi
+Network, Protect, Access and more through a tunnel. Home Assistant pulls a prebuilt image, which CI builds from the Dockerfile and publishes to GitHub Container Registry.

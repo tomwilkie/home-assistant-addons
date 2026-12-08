@@ -86,6 +86,9 @@ jobs:
     name: Build ${{ matrix.addon }} (${{ matrix.platform.arch }})
     needs: find
     runs-on: ${{ matrix.platform.runner }}
+    permissions:
+      contents: read
+      packages: write
     strategy:
       fail-fast: false
       matrix:
@@ -107,13 +110,27 @@ jobs:
         env:
           ADDON: ${{ matrix.addon }}
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069  # v4.4.1
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550  # v4.8.0
+        if: github.event_name == 'push'
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
       # Build the way the Supervisor does: it passes BUILD_ARCH and
-      # BUILD_VERSION (from config.yaml). Nothing is pushed.
+      # BUILD_VERSION (from config.yaml). Pull requests only build; pushes to
+      # main also publish the image that config.yaml's `image:` points at,
+      # tagged with the add-on version.
       - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc  # v7.4.0
         with:
           context: ${{ matrix.addon }}
-          push: false
+          push: ${{ github.event_name == 'push' }}
           pull: true
+          tags: ghcr.io/${{ github.repository }}/${{ matrix.addon }}-${{ matrix.platform.arch }}:${{ steps.version.outputs.version }}
+          labels: |
+            org.opencontainers.image.source=https://github.com/${{ github.repository }}
+            io.hass.type=addon
+            io.hass.arch=${{ matrix.platform.arch }}
+            io.hass.version=${{ steps.version.outputs.version }}
           build-args: |
             BUILD_ARCH=${{ matrix.platform.arch }}
             BUILD_VERSION=${{ steps.version.outputs.version }}
