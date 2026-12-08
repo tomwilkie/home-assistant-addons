@@ -1,0 +1,14 @@
+# Local secrets and environment files
+.env
+.env.*
+secrets.yaml
+
+# Python caches from working on unifi_mcp
+__pycache__/
+*.py[cod]
+.venv/
+
+# Editor and OS files
+.DS_Store
+.idea/
+.vscode/

@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended", "customManagers:dockerfileVersions"],
+  "extends": ["config:recommended", "helpers:pinGitHubActionDigests", "customManagers:dockerfileVersions"],
   "minimumReleaseAge": "3 days",
   "customManagers": [
     {

@@ -3,15 +3,17 @@ on:
   pull_request:
     types: [opened, synchronize]
 permissions:
-  contents: write
-  pull-requests: write
-  id-token: write
+  contents: read
 jobs:
   changelog:
     # Only on Renovate's own pushes, so the app's changelog commit doesn't
     # start this job again.
     if: startsWith(github.head_ref, 'renovate/') && github.actor == 'renovate[bot]'
     runs-on: ubuntu-26.04
+    permissions:
+      contents: write
+      pull-requests: write
+      id-token: write
     steps:
       # Push as the GitHub App rather than with GITHUB_TOKEN: pushes made as
       # github-actions[bot] leave CI on the new commit waiting for approval.
