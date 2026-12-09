@@ -1,7 +1,8 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended", "helpers:pinGitHubActionDigests", "customManagers:dockerfileVersions"],
+  "extends": ["config:recommended", "helpers:pinGitHubActionDigests", "group:allNonMajor", "customManagers:dockerfileVersions"],
   "minimumReleaseAge": "3 days",
+  "schedule": ["* * * * 1,3,5"],
   "customManagers": [
     {
       "description": "Add-on versions that follow upstream. An optional _<N> suffix marks an add-on-only release and is not part of the upstream version. Home Assistant can't order such a version, so it offers an update whenever the version differs",
