@@ -15,9 +15,10 @@ permissions:
 
 jobs:
   claude-review:
-    # Skip pushes by other bots, such as the Renovate changelog job's app;
-    # the action would refuse them as bots not in allowed_bots.
-    if: ${{ !endsWith(github.actor, '[bot]') || github.actor == 'renovate[bot]' }}
+    # Skip pull requests opened by bots (Renovate, the release app), and pushes by bots
+    # to anyone's pull request. Bot changes are dependency and release bumps, which the
+    # required checks already cover.
+    if: ${{ github.event.pull_request.user.type != 'Bot' && !endsWith(github.actor, '[bot]') }}
     # Optional: Filter by PR author
     # if: |
     #   github.event.pull_request.user.login == 'external-contributor' ||
@@ -42,7 +43,6 @@ jobs:
         uses: anthropics/claude-code-action@d305b0f28abc435c6c13fb5a49abec683fbfc74f  # v1.0.296
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          allowed_bots: 'renovate'
           # Not pinned: the action only takes a marketplace as a Git URL (always
           # the default branch) or a local path, and a local checkout can't be
           # used because the 'claude-code-plugins' name is reserved for
