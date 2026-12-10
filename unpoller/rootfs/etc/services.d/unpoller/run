@@ -19,6 +19,25 @@ elif [ -n "${CONFIG_PATH}" ]; then
     bashio::log.info "No config file at ${CONFIG_PATH}; using environment variables only"
 fi
 
+# The credential options take a value or a "!secret <name>" reference, which
+# Supervisor resolves from Home Assistant's secrets.yaml. unpoller uses the
+# API key when one is set and ignores the user and password.
+if bashio::config.has_value 'unifi_api_key'; then
+    UP_UNIFI_DEFAULT_API_KEY=$(bashio::config 'unifi_api_key')
+    export UP_UNIFI_DEFAULT_API_KEY
+fi
+if bashio::config.has_value 'unifi_password'; then
+    UP_UNIFI_DEFAULT_PASS=$(bashio::config 'unifi_password')
+    export UP_UNIFI_DEFAULT_PASS
+fi
+
+# A credential in env_vars is stored in plain text and overrides the option.
+for VAR in UP_UNIFI_DEFAULT_API_KEY UP_UNIFI_DEFAULT_PASS; do
+    if jq -e --arg prefix "${VAR}=" '.env_vars // [] | any(startswith($prefix))' /data/options.json > /dev/null; then
+        bashio::log.warning "env_vars sets ${VAR} in plain text, which overrides the unifi_api_key and unifi_password options. Move it to one of those options."
+    fi
+done
+
 if [ -z "$ENV_VARS" ]; then
     ENV_VARS="HOMEASSISTANT_ADDON=1"
 fi
