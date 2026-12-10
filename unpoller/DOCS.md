@@ -32,3 +32,35 @@ config file:
 
 If you leave the option at the old default, the add-on uses `/config/up.conf`
 and logs a warning.
+
+## UniFi credentials
+
+Set the add-on's credential options instead of putting the credentials in
+`env_vars`. The Home Assistant UI hides these options, and each one takes a
+`!secret <name>` reference to Home Assistant's `secrets.yaml`, so the value
+stays out of the add-on's configuration and its backups:
+
+- `unifi_api_key`: an API key for the UniFi controller. We recommend an API key,
+  because you can revoke it without changing an account password. When it is
+  set, unpoller ignores the user and password.
+- `unifi_password`: the password for the controller user. Set the user with
+  `UP_UNIFI_DEFAULT_USER` in `env_vars`.
+
+For example, add the key to `secrets.yaml`:
+
+```yaml
+unifi_api_key: YOUR_API_KEY
+```
+
+Then set the option to the reference:
+
+```yaml
+unifi_api_key: "!secret unifi_api_key"
+```
+
+Supervisor reads the secret when the add-on starts. If you change it in
+`secrets.yaml`, restart the add-on.
+
+If `env_vars` also sets `UP_UNIFI_DEFAULT_API_KEY` or `UP_UNIFI_DEFAULT_PASS`,
+that value overrides the option and the add-on logs a warning. Remove it from
+`env_vars`.

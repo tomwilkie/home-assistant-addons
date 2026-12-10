@@ -1,7 +1,7 @@
 ---
 name: UnPoller
 # renovate: datasource=docker depName=ghcr.io/unpoller/unpoller
-version: 5.12.0_2
+version: 5.12.0_3
 slug: unpoller
 image: ghcr.io/tomwilkie/home-assistant-addons/unpoller-{arch}
 description: |
@@ -27,5 +27,7 @@ options:
 schema:
   log_level: list(trace|debug|info|notice|warning|error|fatal)
   dynamic_configuration_path: str?
+  unifi_api_key: password?
+  unifi_password: password?
   env_vars:
     - str

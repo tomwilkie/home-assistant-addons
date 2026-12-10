@@ -1,5 +1,12 @@
 # Changelog
 
+## unpoller 5.12.0_3 - 2026-12-10
+
+- Add `unifi_api_key` and `unifi_password` options, so the UniFi credentials
+  can live in Home Assistant's `secrets.yaml` (`!secret <name>`) instead of in
+  `env_vars`. The add-on logs a warning when `env_vars` still sets either one.
+  See the documentation.
+
 ## unpoller 5.12.0_2 - 2026-12-08
 
 - Read the config file from the add-on's own config folder
