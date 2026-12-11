@@ -1,5 +1,9 @@
 # Changelog
 
+## unifi_mcp 0.2.6 - 2026-12-11
+
+- Update python from 3.15.2 to 3.15.3
+
 ## unifi_mcp 0.2.5 - 2026-12-07
 
 - Pull a prebuilt image from GitHub Container Registry instead of building
