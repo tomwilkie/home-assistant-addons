@@ -134,3 +134,15 @@ jobs:
           build-args: |
             BUILD_ARCH=${{ matrix.platform.arch }}
             BUILD_VERSION=${{ steps.version.outputs.version }}
+
+  ci-ok:
+    name: CI passed
+    if: always()
+    needs: [find, addon-lint, lint, hadolint, build]
+    runs-on: ubuntu-26.04
+    steps:
+      - name: Fail unless every job succeeded
+        run: |
+          jq -e 'all(.[]; .result == "success")' <<<"${NEEDS}"
+        env:
+          NEEDS: ${{ toJSON(needs) }}
