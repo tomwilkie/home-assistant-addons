@@ -2,7 +2,7 @@ FROM ghcr.io/astral-sh/uv:0.13.13 AS uv
 FROM ghcr.io/home-assistant/base:3.24-2026.11.1
 
 # renovate: datasource=python-version depName=python
-ARG PYTHON_VERSION=3.15.2
+ARG PYTHON_VERSION=3.15.3
 
 ENV VIRTUAL_ENV=/opt/venv \
     PATH=/opt/venv/bin:$PATH
