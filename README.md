@@ -1,5 +1,7 @@
 # Home Assistant add-ons
 
+[![CI](https://github.com/tomwilkie/home-assistant-addons/actions/workflows/ci.yml/badge.svg)](https://github.com/tomwilkie/home-assistant-addons/actions/workflows/ci.yml)
+
 A Home Assistant add-on repository. Add it in **Settings → Add-ons → Add-on
 Store → ⋮ → Repositories** with:
 
