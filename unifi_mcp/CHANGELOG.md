@@ -3,6 +3,7 @@
 ## unifi_mcp 0.2.6 - 2026-12-11
 
 - Update python from 3.15.2 to 3.15.3
+- Update ghcr.io/astral-sh/uv from 0.13.13 to 0.13.15, which can install Python 3.15.3
 
 ## unifi_mcp 0.2.5 - 2026-12-07
 
