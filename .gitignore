@@ -12,3 +12,6 @@ __pycache__/
 .DS_Store
 .idea/
 .vscode/
+
+# Claude Code local settings and worktrees
+.claude/
