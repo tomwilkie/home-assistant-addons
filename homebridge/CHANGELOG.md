@@ -1,5 +1,11 @@
 # Changelog
 
+## homebridge 2026-12-11 - 2026-12-11
+
+- Update homebridge/homebridge to 2026-12-11
+  - Homebridge APT package 2.0.29 (was 2.0.28), Node.js 26.15.0 (was 26.14.0)
+  - Homebridge UI 5.30.2, Homebridge 2.5.1
+
 ## homebridge 2026-12-03 - 2026-12-03
 
 - Update homebridge/homebridge to 2026-12-03
