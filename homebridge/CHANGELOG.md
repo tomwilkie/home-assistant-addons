@@ -1,5 +1,12 @@
 # Changelog
 
+## homebridge 2026-12-19 - 2026-12-19
+
+- Update homebridge/homebridge to 2026-12-19
+  - Homebridge APT package 2.0.30 (was 2.0.29), Node.js 26.15.1 (was 26.15.0)
+  - Homebridge UI 5.30.2, Homebridge 2.5.1
+  - Stop exporting CONFIG_UI_VERSION; do not reprint homebridge.log when hb-service trims it
+
 ## homebridge 2026-12-11 - 2026-12-11
 
 - Update homebridge/homebridge to 2026-12-11
