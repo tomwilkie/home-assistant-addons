@@ -1,3 +1,11 @@
+# meteorjson is a patched fork of orjson, for four advisories that orjson has no
+# fixed release for: PYSEC-2026-4403, 4404, 4405 and 4406. meteorjson-orjson makes
+# "import orjson" load it. --no-emit-package=orjson, in the header of
+# unifi-mcp.txt, keeps orjson itself out of the lock file. Support for the fork
+# ends on 2027-05-31. Remove all three when aiounifi and uiprotect need a fixed
+# orjson release.
+meteorjson==3.13.0
+meteorjson-orjson==0.1.0
 unifi-access-mcp==0.10.1
 unifi-drive-mcp==0.1.0
 unifi-innerspace-mcp==0.1.1
