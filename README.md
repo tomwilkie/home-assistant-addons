@@ -9,9 +9,15 @@ Store → ⋮ → Repositories** with:
 https://github.com/tomwilkie/home-assistant-addons
 ```
 
+Or use this button:
+
+[![Add this repository to my Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Ftomwilkie%2Fhome-assistant-addons)
+
 ## Add-ons
 
 ### [UnPoller](./unpoller)
+
+[![Show UnPoller on my Home Assistant](https://my.home-assistant.io/badges/supervisor_app.svg)](https://my.home-assistant.io/redirect/supervisor_app/?app=39e0dbb4_unpoller&repository_url=https%3A%2F%2Fgithub.com%2Ftomwilkie%2Fhome-assistant-addons)
 
 [UnPoller](https://github.com/unpoller/unpoller) exports UniFi controller
 metrics for Prometheus or InfluxDB. Copied from
@@ -23,6 +29,8 @@ publishes to GitHub Container Registry.
 
 ### [Homebridge](./homebridge)
 
+[![Show Homebridge on my Home Assistant](https://my.home-assistant.io/badges/supervisor_app.svg)](https://my.home-assistant.io/redirect/supervisor_app/?app=39e0dbb4_homebridge&repository_url=https%3A%2F%2Fgithub.com%2Ftomwilkie%2Fhome-assistant-addons)
+
 [Homebridge](https://github.com/homebridge/homebridge) exposes non-HomeKit
 devices to Apple Home through plugins. Home Assistant pulls the official
 [homebridge/homebridge](https://hub.docker.com/r/homebridge/homebridge) image.
@@ -31,6 +39,8 @@ Based on
 
 ### [Prusa Connect](./prusa-connect)
 
+[![Show Prusa Connect on my Home Assistant](https://my.home-assistant.io/badges/supervisor_app.svg)](https://my.home-assistant.io/redirect/supervisor_app/?app=39e0dbb4_prusa-connect&repository_url=https%3A%2F%2Fgithub.com%2Ftomwilkie%2Fhome-assistant-addons)
+
 [Prusa Connect](https://github.com/prusa3d/prusa-connect) is Prusa's
 self-hosted server for 3D printers: the printers connect to it on your own
 network, and you use them from its web app and API. Prusa publishes no
@@ -38,6 +48,8 @@ container image, so CI builds one from the release binary on GitHub and
 publishes it to GitHub Container Registry for Home Assistant to pull.
 
 ### [UniFi MCP](./unifi_mcp)
+
+[![Show UniFi MCP on my Home Assistant](https://my.home-assistant.io/badges/supervisor_app.svg)](https://my.home-assistant.io/redirect/supervisor_app/?app=39e0dbb4_unifi_mcp&repository_url=https%3A%2F%2Fgithub.com%2Ftomwilkie%2Fhome-assistant-addons)
 
 [UniFi MCP](https://github.com/sirkirby/unifi-mcp) servers in one container,
 listening on the Home Assistant network only, so Claude can reach UniFi
