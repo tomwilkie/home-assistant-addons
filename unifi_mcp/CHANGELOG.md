@@ -1,5 +1,11 @@
 # Changelog
 
+## unifi_mcp 0.2.7 - 2026-12-23
+
+- Check the hash of every Python package when the image is built, and pin the
+  build tools of the one package that is built from source. No dependency
+  versions change
+
 ## unifi_mcp 0.2.6 - 2026-12-11
 
 - Update python from 3.15.2 to 3.15.3
