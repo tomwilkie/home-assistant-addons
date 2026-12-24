@@ -4,17 +4,74 @@ on:
     types: [opened, synchronize]
 permissions:
   contents: read
+# Claude reads release notes that other people write, so it runs in a job that
+# can't push. The job that can push never runs Claude, and only accepts plain
+# text from it. Keep the app's key and any write permission out of `describe`,
+# including id-token, which the Claude action can exchange for a token that
+# can push.
 jobs:
-  changelog:
+  describe:
     # Only on Renovate's own pushes, so the app's changelog commit doesn't
     # start this job again.
     if: startsWith(github.head_ref, 'renovate/') && github.actor == 'renovate[bot]'
     runs-on: ubuntu-26.04
     permissions:
-      contents: write
-      pull-requests: write
-      id-token: write
+      contents: read
+      pull-requests: read
+    outputs:
+      answer: ${{ steps.claude.outputs.structured_output }}
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+          # Full history so the job can diff the PR against main.
+          fetch-depth: 0
+      - name: Write the prompt
+        id: prompt
+        run: |
+          prompt=$(.github/scripts/changelog.sh prompt)
+          delimiter=$(od -An -N16 -tx1 /dev/urandom | tr -d ' \n')
+          {
+            echo "text<<${delimiter}"
+            echo "${prompt}"
+            echo "${delimiter}"
+          } >>"$GITHUB_OUTPUT"
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23  # v1.0.298
+        id: claude
+        if: steps.prompt.outputs.text != ''
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          allowed_bots: 'renovate'
+          prompt: ${{ steps.prompt.outputs.text }}
+          # StructuredOutput is how Claude returns its answer. It has no other
+          # tools, so it can't read files, run commands or use the network.
+          claude_args: >-
+            --tools StructuredOutput
+            --json-schema '{"type":"object","additionalProperties":false,"required":["entries"],"properties":{"entries":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["addon","items"],"properties":{"addon":{"type":"string"},"items":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["text"],"properties":{"text":{"type":"string"},"details":{"type":"array","items":{"type":"string"}}}}}}}}}}'
+
+  changelog:
+    needs: describe
+    if: needs.describe.outputs.answer != ''
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Write the entries
+        run: |
+          .github/scripts/changelog.sh apply "${ANSWER}"
+          .github/scripts/check-addons.sh
+          git diff
+        env:
+          ANSWER: ${{ needs.describe.outputs.answer }}
       # Push as the GitHub App rather than with GITHUB_TOKEN: pushes made as
       # github-actions[bot] leave CI on the new commit waiting for approval.
       - uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e  # v3.5.0
@@ -22,44 +79,15 @@ jobs:
         with:
           app-id: ${{ vars.APP_ID }}
           private-key: ${{ secrets.APP_PRIVATE_KEY }}
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
-        with:
-          ref: ${{ github.head_ref }}
-          token: ${{ steps.app-token.outputs.token }}
-          # Full history so the job can diff the PR against main.
-          fetch-depth: 0
-      - uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23  # v1.0.298
-        with:
-          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          github_token: ${{ steps.app-token.outputs.token }}
-          allowed_bots: 'renovate'
-          claude_args: '--allowedTools "Edit,Bash(gh release view:*),Bash(git diff:*),Bash(git show:*),Bash(git add:*),Bash(git commit:*),Bash(git push:*)"'
-          prompt: |
-            Run `git diff --name-only origin/main...HEAD` to see which files this Renovate PR changes,
-            then handle whichever case applies.
-
-            Case 1: the PR bumps an add-on version in */config.yaml.
-            If that add-on's CHANGELOG.md has no entry for the new version, add one at the top
-            matching the existing format, summarising the upstream release notes
-            (gh release view <tag> -R <upstream repo>). Upstream repos:
-            - unpoller: unpoller/unpoller
-            - homebridge: homebridge/docker-homebridge
-            - prusa-connect: prusa3d/prusa-connect
-
-            Case 2: the PR changes files inside an add-on directory (a top-level directory with a
-            config.yaml, e.g. its Dockerfile or unifi_mcp/requirements/*) without bumping that
-            add-on's `version:`. These changes ship in the add-on, but the Supervisor only offers
-            an update when the version changes, so for each such add-on:
-            - If its config.yaml `version:` already differs from origin/main
-              (git diff origin/main...HEAD -- <addon>/config.yaml), it has been bumped; do nothing.
-            - Otherwise bump the patch part of `version:` in <addon>/config.yaml (e.g. 0.1.0 -> 0.1.1)
-              and add an entry for the new version at the top of <addon>/CHANGELOG.md, matching the
-              existing format, with today's date and one line per dependency changed, e.g.
-              "- Update python from 3.13.18 to 3.13.19". Take the names and versions from the diff.
-              For lockfile changes, list the packages that changed version in the *.txt files.
-
-            Changes outside add-on directories (.github/, renovate.json and other repo-root files)
-            are CI and tooling only; they never need a version bump or changelog entry.
-
-            If neither case applies, or nothing needs changing, stop without committing.
-            Otherwise commit and push to this branch.
+          permission-contents: write
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- '*/CHANGELOG.md' '*/config.yaml'
+          git diff --cached --quiet && exit 0
+          git commit -m "docs: add changelog entries"
+          git push "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/${HEAD_REF}"
+        env:
+          TOKEN: ${{ steps.app-token.outputs.token }}
+          HEAD_REF: ${{ github.head_ref }}
