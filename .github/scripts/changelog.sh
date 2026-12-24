@@ -36,7 +36,7 @@ bump() {
   local config=$1 version=$2
   if [[ "${version}" =~ ^(.*_)([0-9]+)$ ]]; then
     echo "${BASH_REMATCH[1]}$((BASH_REMATCH[2] + 1))"
-  elif grep -B1 '^version:' "${config}" | grep -q '^# renovate:'; then
+  elif grep -q '^# renovate:' <<<"$(grep -B1 '^version:' "${config}")"; then
     # The version follows upstream, so mark an add-on-only release.
     echo "${version}_1"
   elif [[ "${version}" =~ ^([0-9]+\.[0-9]+\.)([0-9]+)$ ]]; then
