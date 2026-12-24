@@ -22,7 +22,19 @@ RUN --mount=from=uv,source=/uv,target=/usr/local/bin/uv \
  && uv venv --python "${PYTHON_VERSION}" "${VIRTUAL_ENV}" \
  && uv pip sync --require-hashes --only-binary :all: /tmp/requirements/convertertools-build.txt \
  && uv pip sync --require-hashes --only-binary :all: --no-binary convertertools \
-      --no-build-isolation /tmp/requirements/unifi-mcp.txt \
- && uv pip check
+      --no-build-isolation /tmp/requirements/unifi-mcp.txt
+
+# orjson is left out on purpose: meteorjson, a patched fork, replaces it (see
+# requirements/unifi-mcp.in). Fail the build if uv pip check reports anything
+# except aiounifi and uiprotect missing an orjson that the fork, based on 3.13.0,
+# stands in for, or if "import orjson" loads anything else. If one of them starts
+# to need a later orjson, this fails too: check whether the fork can go.
+RUN --mount=from=uv,source=/uv,target=/usr/local/bin/uv \
+    { uv pip check > /tmp/check 2>&1 || true; } \
+ && cat /tmp/check \
+ && grep -q 'requires .orjson' /tmp/check \
+ && [ "$(grep -cvE '^(Using Python .*|Checked [0-9]+ packages .*|Found [0-9]+ incompatibilit(y|ies)|The package .(aiounifi|uiprotect). requires .orjson(>=?3\.([0-9]|1[0-2])(\.[0-9]+)?|>=3\.13(\.0)?)., but it.s not installed)$' /tmp/check)" = 0 ] \
+ && rm /tmp/check \
+ && python -Bc 'import orjson, meteorjson; assert orjson is meteorjson, orjson'
 
 COPY rootfs /

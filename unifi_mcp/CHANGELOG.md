@@ -1,5 +1,11 @@
 # Changelog
 
+## unifi_mcp 0.2.8 - 2026-12-24
+
+- Replace orjson 3.13.0 with meteorjson 3.13.0, a patched fork, and
+  meteorjson-orjson 0.1.0, which makes the servers load it. orjson has no fixed
+  release for PYSEC-2026-4403, 4404, 4405 and 4406
+
 ## unifi_mcp 0.2.7 - 2026-12-23
 
 - Check the hash of every Python package when the image is built, and pin the
