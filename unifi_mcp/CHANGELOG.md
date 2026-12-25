@@ -1,5 +1,16 @@
 # Changelog
 
+## unifi_mcp 0.2.10 - 2026-12-25
+
+- Update unifi-access-mcp from 0.13.1 to 0.15.1
+- Update unifi-drive-mcp from 0.4.3 to 0.6.1
+- Update unifi-innerspace-mcp from 0.4.0 to 0.5.1
+- Update unifi-network-mcp from 0.60.4 to 0.62.1
+- Update unifi-protect-mcp from 0.20.2 to 0.22.1
+- Update unifi-sitemanager-mcp from 0.2.4 to 0.3.1
+- Update unifi-core from 0.4.134 to 0.4.135
+- Update unifi-mcp-shared from 0.6.59 to 0.7.1
+
 ## unifi_mcp 0.2.9 - 2026-12-25
 
 - Update unifi-access-mcp from 0.10.1 to 0.13.1
