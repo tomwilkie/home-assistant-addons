@@ -1631,13 +1631,13 @@ uiprotect==16.16.1 \
     --hash=sha256:27eca7ce6f15c87fc08947c1a929e8eb15a46a723604f76495f2383285d2c9b4 \
     --hash=sha256:85bdf840cb8bba848d8a7a7fc3ba7ffec4753726adf5a71bbe5f4d602341dd94
     # via unifi-core
-unifi-access-mcp==0.10.1 \
-    --hash=sha256:80f836c3e7395b6aba4af7f6a2064dbd3830257bf9e4105cdaf85722520f6c0d \
-    --hash=sha256:c9449c0170f4d4623ddc2c9460aeb035fb1f2d3bc310365326cbbd832e72b2a0
+unifi-access-mcp==0.13.1 \
+    --hash=sha256:3156f53565cb99d0831304b661f5f857ad10bf282a628f2485c8689b991dff74 \
+    --hash=sha256:46246fce76a44ec0f9e109ca8942cf008626efba7d49a3b4e21b36e746a87da6
     # via -r unifi-mcp.in
-unifi-core==0.4.109 \
-    --hash=sha256:4e89a255b7f33972d05b9f33d6f0ba6701017b681c34f5b15a5c28c80c80d965 \
-    --hash=sha256:70c3d1d5cbd7a92538a641eef83968f218369469fe582aa54ea041ce7120eb71
+unifi-core==0.4.134 \
+    --hash=sha256:40b23cd131227bb4d4ce504f1a87d047794675014d1242596de9abeffa3b3370 \
+    --hash=sha256:8967e119d3831e9ab30e5fdcdc5aac53c59e37fdb3a5c96fdaa544dfc20efaf5
     # via
     #   unifi-access-mcp
     #   unifi-drive-mcp
@@ -1646,17 +1646,17 @@ unifi-core==0.4.109 \
     #   unifi-network-mcp
     #   unifi-protect-mcp
     #   unifi-sitemanager-mcp
-unifi-drive-mcp==0.1.0 \
-    --hash=sha256:c84c6dc6d5342c227c18c86f3e5cf5a34717630a1edc37060ca312c50f205534 \
-    --hash=sha256:f94c6d7f7067beabd302353bfb0b0e055ef3a00faf2665eb86349d5c97e99219
+unifi-drive-mcp==0.4.3 \
+    --hash=sha256:0646d3fa20a0e4f971e7dd877169739f04491b6cf2ea3924acd77da193ea5ecd \
+    --hash=sha256:54ec82e6d162c1ab1ca6ad68ccef81eafefc0b0bbb314465329acc0c504bac27
     # via -r unifi-mcp.in
-unifi-innerspace-mcp==0.1.1 \
-    --hash=sha256:10f4a77e4ef1ee805f7cb79959f2505647bc0d807e4eb045648471006dc9616c \
-    --hash=sha256:b1532bf92f3260e9b092c45b85fa81a26b1a7f006efc470b4c07c9a1ad6ca779
+unifi-innerspace-mcp==0.4.0 \
+    --hash=sha256:79ef51117f9117269c622a9b3fc79d739eb4677694ba69667125a02f55b4c91f \
+    --hash=sha256:ab8286d317e9fd67c0a452b89417724685a940c3ae345b08138cf7000f3bc2d6
     # via -r unifi-mcp.in
-unifi-mcp-shared==0.6.50 \
-    --hash=sha256:462908c409106b2cf42ee791455672e3e6714b338207f32a3b8ba615f8dcb389 \
-    --hash=sha256:52e67c6507aeb8b8d11a77b3888c2ed3b1cb3de3f9c7feb817d4346a07a848a2
+unifi-mcp-shared==0.6.59 \
+    --hash=sha256:11fccb10974a0feb8fb94bd6e4731a75ed3b452b836ac8b6a8b515fbe8517196 \
+    --hash=sha256:6a983109358d5ee2480edc42a63ba32daf2b43c527168ce63a2f9908f35a1900
     # via
     #   unifi-access-mcp
     #   unifi-drive-mcp
@@ -1664,17 +1664,17 @@ unifi-mcp-shared==0.6.50 \
     #   unifi-network-mcp
     #   unifi-protect-mcp
     #   unifi-sitemanager-mcp
-unifi-network-mcp==0.50.3 \
-    --hash=sha256:7634e232f82f8936a03df6a56f739bcd55a20d976582dc9d456a4e157daf777f \
-    --hash=sha256:957097d5790eea8ecc12027d42768cbe01a18515305d86964912ef16829edc29
+unifi-network-mcp==0.60.4 \
+    --hash=sha256:01150e5c1b46a7a3ec41f8adae6d4642f1c331da804eb51157423d3ef02213d4 \
+    --hash=sha256:fe812dd797068cf3e7f1de5205953ea65f69e6caf418e2cd9a0b2735c5e0f07b
     # via -r unifi-mcp.in
-unifi-protect-mcp==0.15.1 \
-    --hash=sha256:2944a050685c78252a1de9cf819b46ecd7bfe5a6b147238b50a12371f7d06b09 \
-    --hash=sha256:d7e4364b9c34513fdda56c5c12687d4f0cc814d3b6e77f1907abf3551601971c
+unifi-protect-mcp==0.20.2 \
+    --hash=sha256:00cb5b3fa227f618e8b47b966959a8a09efdcab356b83d043b042a854a0a273a \
+    --hash=sha256:a164ad4a00e07fd25929ea614e26ea7d7e90bc6e4c9016c95b4ab90033160feb
     # via -r unifi-mcp.in
-unifi-sitemanager-mcp==0.2.1 \
-    --hash=sha256:42a66a3037bc1569dee0a3006d87a8a700b57f80c85add4f57a1c02a92746d89 \
-    --hash=sha256:6e1bd1b89b11310ad6e72711619acc00d7289e8b7e7c18e59c2c29f8251e19bf
+unifi-sitemanager-mcp==0.2.4 \
+    --hash=sha256:329c249ae614de0733983fa2ad6164ea99e35440f22007ad59867870aa7e045f \
+    --hash=sha256:e6b042073d820625e9849172eeb77bacca3c81d5deec79b59fdec3058f4a49d6
     # via -r unifi-mcp.in
 uvicorn==0.54.0 ; sys_platform != 'emscripten' \
     --hash=sha256:505bdb0f318731d45f1f712071fc781a8981f6847a31c902c9f5e652d4f67faf \

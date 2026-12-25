@@ -6,9 +6,9 @@
 # orjson release.
 meteorjson==3.13.0
 meteorjson-orjson==0.1.0
-unifi-access-mcp==0.10.1
-unifi-drive-mcp==0.1.0
-unifi-innerspace-mcp==0.1.1
-unifi-network-mcp==0.50.3
-unifi-protect-mcp==0.15.1
-unifi-sitemanager-mcp==0.2.1
+unifi-access-mcp==0.13.1
+unifi-drive-mcp==0.4.3
+unifi-innerspace-mcp==0.4.0
+unifi-network-mcp==0.60.4
+unifi-protect-mcp==0.20.2
+unifi-sitemanager-mcp==0.2.4
