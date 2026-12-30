@@ -1,6 +1,6 @@
 ---
 name: UniFi MCP
-version: 0.2.9
+version: 0.2.10
 slug: unifi_mcp
 image: ghcr.io/tomwilkie/home-assistant-addons/unifi_mcp-{arch}
 description: |
