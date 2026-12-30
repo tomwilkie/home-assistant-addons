@@ -1,5 +1,32 @@
 # Changelog
 
+## unifi_mcp 0.2.11 - 2026-12-30
+
+- Update av from 19.0.2 to 19.1.0
+- Update cryptography from 50.0.2 to 51.0.1
+- Update httpcore2 from 2.16.2 to 2.18.2
+- Update httpx2 from 2.16.2 to 2.18.2
+- Update idna from 3.20 to 3.22
+- Update markdown-it-py from 4.3.0 to 4.4.0
+- Update mcp from 2.3.0 to 2.4.1
+- Update mcp-types from 2.3.0 to 2.4.1
+- Update multidict from 7.2.1 to 7.3.0
+- Update opentelemetry-api from 1.45.2 to 1.46.2
+- Update platformdirs from 4.14.8 to 4.16.0
+- Update pydantic-settings from 2.16.3 to 2.16.4
+- Update pygments from 2.21.0 to 2.21.1
+- Update pyotp from 2.12.1 to 2.12.5
+- Update python-dotenv from 1.2.4 to 1.2.5
+- Update python-multipart from 0.0.34 to 0.0.37
+- Update pyyaml from 6.0.4 to 6.0.5
+- Update rpds-py from 2026.9.1 to 2026.12.2
+- Update sse-starlette from 3.7.1 to 4.0.3
+- Update starlette from 1.10.0 to 1.11.2
+- Update typer from 0.29.3 to 0.30.1
+- Update unifi-core from 0.4.135 to 0.4.144
+- Update unifi-mcp-shared from 0.7.1 to 0.7.4
+- Update uvicorn from 0.54.0 to 0.58.0
+
 ## unifi_mcp 0.2.10 - 2026-12-25
 
 - Update unifi-access-mcp from 0.13.1 to 0.15.1
