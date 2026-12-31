@@ -28,6 +28,7 @@ upstream_repo() {
     unpoller) echo unpoller/unpoller ;;
     homebridge) echo homebridge/docker-homebridge ;;
     prusa-connect) echo prusa3d/prusa-connect ;;
+    agentgateway) echo agentgateway/agentgateway ;;
   esac
 }
 
