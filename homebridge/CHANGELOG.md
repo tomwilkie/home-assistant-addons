@@ -1,5 +1,11 @@
 # Changelog
 
+## homebridge 2026-12-22 - 2026-12-31
+
+- Update homebridge/homebridge to 2026-12-22
+  - Homebridge APT package 2.0.31 (was 2.0.30)
+  - Homebridge UI 5.31.0 (was 5.30.2), Homebridge 2.6.0 (was 2.5.1)
+
 ## homebridge 2026-12-19 - 2026-12-19
 
 - Update homebridge/homebridge to 2026-12-19
