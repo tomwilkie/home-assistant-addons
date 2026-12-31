@@ -1610,9 +1610,9 @@ uiprotect==16.16.1 \
     --hash=sha256:27eca7ce6f15c87fc08947c1a929e8eb15a46a723604f76495f2383285d2c9b4 \
     --hash=sha256:85bdf840cb8bba848d8a7a7fc3ba7ffec4753726adf5a71bbe5f4d602341dd94
     # via unifi-core
-unifi-access-mcp==0.15.1 \
-    --hash=sha256:4846d8ed3eae2b132fc1d6358aee59f99486b82ee09d5b76d927de9f29224fb9 \
-    --hash=sha256:bffc007df4adfbc847df229e2e1e0dca74b4b735bdbe1ca6dcb7446ef16f31d9
+unifi-access-mcp==0.16.1 \
+    --hash=sha256:a958f9700d8906adbfdef2e1974d03c88281c1da3b60933e7e37f14c57313dac \
+    --hash=sha256:b2d0244409fea35cbe1f15ea9c48c67afc921ed75cdb17cb0d526e6e81d3a7cc
     # via -r unifi-mcp.in
 unifi-core==0.4.144 \
     --hash=sha256:2b7d4f4699ad5fabef497ce3be5484837e94cdf18615091e0a05c6f11e6fed8b \
@@ -1625,13 +1625,13 @@ unifi-core==0.4.144 \
     #   unifi-network-mcp
     #   unifi-protect-mcp
     #   unifi-sitemanager-mcp
-unifi-drive-mcp==0.6.1 \
-    --hash=sha256:1f3d7535de635235004b31a11d7345fe400bbf817b0629ce4ff2a46dce950d7c \
-    --hash=sha256:777dfd4e6129f98154b8e9f5806cfcf0d2ae2fa07a75a4b3899a7f3ca08b2158
+unifi-drive-mcp==0.7.1 \
+    --hash=sha256:6348baea8824eb52d16b6ec9d0cc847dfc2e7121e8a4d5f831003d847515dbf0 \
+    --hash=sha256:aa1bc259ab0de75fdec428f7222b14467b0c64297bc44177ef81146090a2aaa2
     # via -r unifi-mcp.in
-unifi-innerspace-mcp==0.5.1 \
-    --hash=sha256:7adcd055f418b2e6131b9a99dd61285afb6fd1849e42d6716bdb010849ab7f61 \
-    --hash=sha256:a7098d95f9424963a716b590cf2b29f2c46f0ff24448fb99249b38a97025b457
+unifi-innerspace-mcp==0.6.1 \
+    --hash=sha256:2dedf3c1a1b12fd7cd22b37ddccce7d460b666aa552855290c4d16dd9781744f \
+    --hash=sha256:70ba4633a5cd117d892c025500b7369da93bf21c9179f3ba3628b77e1098057e
     # via -r unifi-mcp.in
 unifi-mcp-shared==0.7.4 \
     --hash=sha256:3dde1ae2b9df833b5ad17559d8137d35abe8a481f1cc1178eeadaab58f4c0082 \
@@ -1643,17 +1643,17 @@ unifi-mcp-shared==0.7.4 \
     #   unifi-network-mcp
     #   unifi-protect-mcp
     #   unifi-sitemanager-mcp
-unifi-network-mcp==0.62.1 \
-    --hash=sha256:17d31edbada069bf0203016aaedbba15ff049b7e3751779fe0a92ec819846cf0 \
-    --hash=sha256:b11fc3fedaf3e2a261c01971686548dc8474c34288f2f41a7d8b58aa334b8bad
+unifi-network-mcp==0.64.1 \
+    --hash=sha256:b4b65b11e7da337b8ae82bf8146b58a3df4d188103a4e525e366691b0bd147ec \
+    --hash=sha256:ce38f2aac702296fa842f8667a89903057989084f3081f17754c4f9421df1994
     # via -r unifi-mcp.in
-unifi-protect-mcp==0.22.1 \
-    --hash=sha256:202b882c2d475eb8ea8c49ad73386637c0c5ac94733967cd67c953b6812513cd \
-    --hash=sha256:3520b1f31806b48079653cd3cfa1586febf8df9f0abd915dcb0236efbda6a2a0
+unifi-protect-mcp==0.25.1 \
+    --hash=sha256:385fcaa1b6045462133925fe4d7e2679d7ab4b7368b8f5c24f98b7c9e1ba5de8 \
+    --hash=sha256:438446652c994d6ae9f42087d8b26ea8e14dde27e59797c15253ff9518b2231b
     # via -r unifi-mcp.in
-unifi-sitemanager-mcp==0.3.1 \
-    --hash=sha256:128eccf000c6062e847b3fe71b11685dd3faf7b653c6dbbf756fab61bfdd66b8 \
-    --hash=sha256:48491e218be1010d76b84643b2d590a697eeb78c36d31c4af839e64de9368395
+unifi-sitemanager-mcp==0.4.1 \
+    --hash=sha256:238d96763ddffa83d92f07df8614dd3f5f387492146e489e177b275bed893483 \
+    --hash=sha256:a2ba54e43d71c70478e3e0f68c331f18da688327a01de8d8b81618f2056aeb40
     # via -r unifi-mcp.in
 uvicorn==0.58.0 ; sys_platform != 'emscripten' \
     --hash=sha256:438461e63406d4d7688c70cfe5b83ac9bbb3dae0554e653fe4d154c64665603e \
