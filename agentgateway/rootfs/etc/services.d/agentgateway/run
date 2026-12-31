@@ -1,0 +1,49 @@
+#!/usr/bin/with-contenv bashio
+
+CONFIG=/config/config.yaml
+
+# Export the user's variables, so that config.yaml can refer to them as $NAME
+# and API keys stay out of it. Supervisor has already resolved any "!secret".
+COUNT=$(jq '.env_vars // [] | length' /data/options.json)
+for ((i = 0; i < COUNT; i++)); do
+    NAME=$(jq -r ".env_vars[${i}].name" /data/options.json)
+    VALUE=$(jq -r ".env_vars[${i}].value" /data/options.json)
+    export "${NAME}=${VALUE}"
+done
+
+RUST_LOG=$(bashio::config 'log_level')
+export RUST_LOG
+
+# Home Assistant serves the UI under a path that is different on every install.
+# config.yaml passes it to agentgateway as ui.basePath.
+INGRESS_PATH=$(bashio::app.ingress_entry)
+export INGRESS_PATH
+
+if [ ! -f "${CONFIG}" ]; then
+    bashio::log.info "Writing a default ${CONFIG}"
+    cat > "${CONFIG}" <<'YAML'
+# yaml-language-server: $schema=https://agentgateway.dev/schema/config
+# Written by the agentgateway add-on on first start. Edit it here or in the UI.
+config:
+  database:
+    url: sqlite:///data/agentgateway.db
+gateways:
+  # LLM, MCP and agent traffic.
+  default:
+    port: 4000
+  # The UI, in the Home Assistant sidebar. The UI has no login of its own, so
+  # it only accepts requests from Home Assistant, which checks who you are.
+  ingress:
+    port: 8099
+ui:
+  gateways: ingress
+  basePath: $INGRESS_PATH
+  policies:
+    authorization:
+      rules:
+      - allow: source.address == "172.30.32.2"
+YAML
+fi
+
+bashio::log.info "Starting agentgateway..."
+exec /usr/local/bin/agentgateway --file "${CONFIG}"

@@ -54,3 +54,12 @@ publishes it to GitHub Container Registry for Home Assistant to pull.
 [UniFi MCP](https://github.com/sirkirby/unifi-mcp) servers in one container,
 listening on the Home Assistant network only, so Claude can reach UniFi
 Network, Protect, Access and more through a tunnel. Home Assistant pulls a prebuilt image, which CI builds from the Dockerfile and publishes to GitHub Container Registry.
+
+### [agentgateway](./agentgateway)
+
+[![Show agentgateway on my Home Assistant](https://my.home-assistant.io/badges/supervisor_app.svg)](https://my.home-assistant.io/redirect/supervisor_app/?app=39e0dbb4_agentgateway&repository_url=https%3A%2F%2Fgithub.com%2Ftomwilkie%2Fhome-assistant-addons)
+
+[agentgateway](https://github.com/agentgateway/agentgateway) puts LLM
+providers, MCP servers and agents behind one address, with a UI in the Home
+Assistant sidebar. Home Assistant pulls a prebuilt image, which CI builds from
+the release binary on GitHub and publishes to GitHub Container Registry.
